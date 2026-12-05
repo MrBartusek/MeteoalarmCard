@@ -33,6 +33,41 @@
           },
           "attributes": {
             "type": "object"
+          },
+          "device_id": {
+            "description": "Device of the entity registry entry, entities of one device share it",
+            "type": "string"
+          },
+          "translation_key": {
+            "description": "Translation key of the entity registry entry, integrations use it to find the other entities of the device",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "related_entities": {
+      "description": "Entities of the same device that exist in Home Assistant but are not passed to the card, for example the headline and severity sensors of a NINA warning",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "state", "attributes"],
+        "properties": {
+          "entity_id": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object"
+          },
+          "device_id": {
+            "description": "Device of the entity registry entry, entities of one device share it",
+            "type": "string"
+          },
+          "translation_key": {
+            "description": "Translation key of the entity registry entry, integrations use it to find the other entities of the device",
+            "type": "string"
           }
         }
       }

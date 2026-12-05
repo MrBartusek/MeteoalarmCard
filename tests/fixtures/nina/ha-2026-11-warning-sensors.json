@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema.json",
+  "description": "Home Assistant 2026.11, issue #343: the binary sensor keeps only the warning id, the headline and severity moved to sensors of the same device. The sensor entity ids are translated on a German instance, so the card has to find them through the entity registry",
+  "entities": [
+    {
+      "entity_id": "binary_sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_1",
+      "state": "on",
+      "active": true,
+      "device_id": "nina-erkrath",
+      "translation_key": "warning",
+      "attributes": {
+        "id": "dwd.2.49.0.0.276.0.DWD.PVW.1794828660000.60eb2fc1-30de-4ffb-8b4d-32496b2deb79.MUL",
+        "device_class": "safety",
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 1"
+      }
+    },
+    {
+      "entity_id": "binary_sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_2",
+      "state": "on",
+      "active": true,
+      "device_id": "nina-erkrath",
+      "translation_key": "warning",
+      "attributes": {
+        "id": "dwd.2.49.0.0.276.0.DWD.PVW.1794855000000.052235d1-4b51-418a-8493-6c24ef86f32e.MUL",
+        "device_class": "safety",
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 2"
+      }
+    },
+    {
+      "entity_id": "binary_sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_3",
+      "state": "off",
+      "active": false,
+      "device_id": "nina-erkrath",
+      "translation_key": "warning",
+      "attributes": {
+        "device_class": "safety",
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 3"
+      }
+    }
+  ],
+  "related_entities": [
+    {
+      "entity_id": "sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_1_schweregrad",
+      "state": "minor",
+      "device_id": "nina-erkrath",
+      "translation_key": "severity",
+      "attributes": {
+        "device_class": "enum",
+        "options": [
+          "extreme",
+          "severe",
+          "moderate",
+          "minor",
+          "unknown"
+        ],
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 1 Schweregrad"
+      }
+    },
+    {
+      "entity_id": "sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_1_uberschrift",
+      "state": "Schaden an der Trinkwasserversorgung - Erkrath",
+      "device_id": "nina-erkrath",
+      "translation_key": "headline",
+      "attributes": {
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 1 Überschrift"
+      }
+    },
+    {
+      "entity_id": "sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_2_schweregrad",
+      "state": "severe",
+      "device_id": "nina-erkrath",
+      "translation_key": "severity",
+      "attributes": {
+        "device_class": "enum",
+        "options": [
+          "extreme",
+          "severe",
+          "moderate",
+          "minor",
+          "unknown"
+        ],
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 2 Schweregrad"
+      }
+    },
+    {
+      "entity_id": "sensor.erkrath_fundort_des_neanderthalers_stadt_mettmann_nordrhein_westfalen_warnung_2_uberschrift",
+      "state": "Amtliche WARNUNG vor SCHWEREN GEWITTERN",
+      "device_id": "nina-erkrath",
+      "translation_key": "headline",
+      "attributes": {
+        "friendly_name": "Erkrath, Fundort des Neanderthalers, Stadt (Mettmann - Nordrhein-Westfalen) Warnung 2 Überschrift"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "event": "unknown",
+      "level": "yellow",
+      "headline": "Schaden an der Trinkwasserversorgung - Erkrath"
+    },
+    {
+      "event": "unknown",
+      "level": "orange",
+      "headline": "Amtliche WARNUNG vor SCHWEREN GEWITTERN"
+    }
+  ]
+}

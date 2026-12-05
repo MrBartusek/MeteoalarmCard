@@ -1,4 +1,4 @@
-import { ActionConfig, EntityConfig, LovelaceCardConfig } from 'custom-card-helpers';
+import { ActionConfig, EntityConfig, HomeAssistant, LovelaceCardConfig } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 
 export interface MeteoalarmCardConfig extends LovelaceCardConfig {
@@ -22,7 +22,11 @@ export interface MeteoalarmIntegration {
 	metadata: MeteoalarmIntegrationMetadata;
 	supports(entity: HassEntity): boolean;
 	alertActive(entity: HassEntity): boolean;
-	getAlerts(entity: HassEntity): MeteoalarmAlert[] | MeteoalarmAlert;
+	/**
+	 * `hass` is optional so integrations can look up other entities of the same device,
+	 * it is always provided by the card
+	 */
+	getAlerts(entity: HassEntity, hass?: HomeAssistant): MeteoalarmAlert[] | MeteoalarmAlert;
 }
 
 export interface MeteoalarmIntegrationMetadata {

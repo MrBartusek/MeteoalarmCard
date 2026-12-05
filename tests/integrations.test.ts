@@ -27,7 +27,11 @@ describe.each(cases)('%s (%s)', (integrationKey, _name, fixture) => {
 	});
 
 	it('parses the expected alerts', () => {
-		const alerts = TestUtils.collectAlerts(integration, fixture.entities);
+		const alerts = TestUtils.collectAlerts(
+			integration,
+			fixture.entities,
+			TestUtils.buildHass(fixture),
+		);
 		expect(alerts).toEqual(fixture.expected);
 	});
 });

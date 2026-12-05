@@ -1,3 +1,4 @@
+import { HomeAssistant } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import { MeteoalarmData, MeteoalarmEventInfo, MeteoalarmLevelInfo } from './data';
 import { localize } from './localize/localize';
@@ -15,7 +16,10 @@ import {
  * This is the class that stands between integration and rendering code.
  */
 class EventsParser {
-	constructor(private integration: MeteoalarmIntegration) {}
+	constructor(
+		private integration: MeteoalarmIntegration,
+		private hass?: HomeAssistant,
+	) {}
 
 	/**
 	 * This function parses all of the provided entities and provides their attributes
@@ -89,7 +93,7 @@ class EventsParser {
 			const active = this.integration.alertActive(entity);
 			if (!active) continue;
 
-			let entityAlerts = this.integration.getAlerts(entity);
+			let entityAlerts = this.integration.getAlerts(entity, this.hass);
 			if (!Array.isArray(entityAlerts)) {
 				entityAlerts = [entityAlerts];
 			}
