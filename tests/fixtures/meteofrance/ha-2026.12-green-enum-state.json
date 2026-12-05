@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema.json",
+  "description": "Home Assistant 2026.12 reports the state with the integration's English enum option (green) while the conditions stay French, see issue 347",
+  "entities": [
+    {
+      "entity_id": "sensor.01_weather_alert",
+      "state": "green",
+      "active": false,
+      "attributes": {
+        "Vent violent": "Vert",
+        "Pluie-inondation": "Vert",
+        "Orages": "Vert",
+        "Neige-verglas": "Vert",
+        "Grand-froid": "Vert",
+        "Inondation": "Vert",
+        "attribution": "Data provided by Météo-France",
+        "icon": "mdi:weather-cloudy-alert",
+        "friendly_name": "Chasseneuil-du-Poitou Alerte météo"
+      }
+    }
+  ],
+  "expected": []
+}
