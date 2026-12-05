@@ -292,7 +292,7 @@ export class MeteoalarmCard extends LitElement {
 
 	protected render(): TemplateResult | void {
 		try {
-			const parser = new EventsParser(this.integration);
+			const parser = new EventsParser(this.integration, this.hass);
 			const events = parser.getEvents(
 				this.entities,
 				this.config.disable_swiper,

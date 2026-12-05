@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema.json",
+  "description": "Home Assistant 2026.11, issue #343: an active warning without any of the new sensors, for example when the user disabled the diagnostic sensors. The card has to fall back to the unknown level instead of failing",
+  "entities": [
+    {
+      "entity_id": "binary_sensor.nina_warning_saalfeld_saale_stadt_saalfeld_rudolstadt_thuringen_1",
+      "state": "on",
+      "active": true,
+      "device_id": "nina-saalfeld",
+      "translation_key": "warning",
+      "attributes": {
+        "id": "dwd.2.49.0.0.276.0.DWD.PVW.1794828660000.60eb2fc1-30de-4ffb-8b4d-32496b2deb79.MUL",
+        "device_class": "safety",
+        "friendly_name": "Saalfeld/Saale, Stadt (Saalfeld-Rudolstadt - Thüringen) Warnung 1"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "event": "unknown",
+      "level": "yellow"
+    }
+  ]
+}
