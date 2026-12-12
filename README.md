@@ -90,6 +90,7 @@ This card supports translations. Please, help to add more translations and impro
 
 <!-- Languages except English are sorted alphabetically -->
 - English
+- العربية (Arabic)
 - Български (Bulgarian)
 - Català (Catalan)
 - Čeština (Czech)
