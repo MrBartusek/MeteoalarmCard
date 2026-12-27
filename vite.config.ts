@@ -22,7 +22,7 @@ export default defineConfig({
 		stringify: false,
 	},
 	preview: {
-		port: 5000,
+		port: 4173,
 		strictPort: true,
 		host: '0.0.0.0',
 		cors: true,

@@ -29,7 +29,7 @@ repository on your account named `<your username>/MeteoalarmCard`
    ```sh
    pnpm install
    ```
-1. Run the development server in the first terminal. It's going to watch source files, recompile on changes and serve the compiled card on `http://localhost:5000`.
+1. Run the development server in the first terminal. It's going to watch source files, recompile on changes and serve the compiled card on `http://localhost:4173`.
    ```sh
    pnpm start
    ```
@@ -55,7 +55,7 @@ Commands:
 
 Use this if you already run Home Assistant and want the card next to your real entities.
 
-1. Add `http://localhost:5000/meteoalarm-card.js` to your [Lovelace Resources](https://my.home-assistant.io/redirect/lovelace_resources/) as a **JavaScript Module**.
+1. Add `http://localhost:4173/meteoalarm-card.js` to your [Lovelace Resources](https://my.home-assistant.io/redirect/lovelace_resources/) as a **JavaScript Module**.
 1. Add a **Meteoalarm Card** to any dashboard.
 
 Your browser is what loads the file, so this works as long as you browse Home Assistant from the machine running `pnpm start`.

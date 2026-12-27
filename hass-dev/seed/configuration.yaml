@@ -23,7 +23,7 @@ homeassistant:
 
 frontend:
   extra_module_url:
-    - http://localhost:5000/meteoalarm-card.js
+    - http://localhost:4173/meteoalarm-card.js
 
 logger:
   default: warning

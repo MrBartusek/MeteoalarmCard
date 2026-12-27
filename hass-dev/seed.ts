@@ -82,7 +82,7 @@ console.log(`
 [hass-dev] Home Assistant is starting, ready in about a minute (the first run downloads ~2 GB).
 
   Home Assistant:  http://localhost:8123                     (logs in automatically)
-  Card server:     http://localhost:5000                     (run \`pnpm start\` in another terminal)
+  Card server:     http://localhost:4173                     (run \`pnpm start\` in another terminal)
   MCP endpoint:    http://localhost:9584/meteoalarmcard-dev  (for AI agents, see .mcp.json)
 
   \`pnpm run dev:down\` stops and wipes it.
