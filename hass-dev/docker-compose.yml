@@ -1,4 +1,4 @@
-x-hass-image: &hass-image ghcr.io/home-assistant/home-assistant:2026.8.2
+x-hass-image: &hass-image ghcr.io/home-assistant/home-assistant:2026.12.3
 
 services:
   homeassistant:
