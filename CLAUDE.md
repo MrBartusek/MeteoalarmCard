@@ -15,8 +15,8 @@ README.md holds the user-facing docs; read it when a task touches one of these: 
 
 # Release process
 
-1. `pnpm version patch|minor|major` — creates the version commit (titled e.g. `2.7.2`) and the `v*` tag; push both to `master`
-2. `pnpm run build`, then create a GitHub release for the tag and attach `dist/meteoalarm-card.js` as the asset
+1. `pnpm version patch|minor|major` creates the version commit (titled e.g. `2.7.2`) and the `v*` tag; push both with `git push --atomic --follow-tags`
+2. The tag triggers `.github/workflows/release.yml`, which builds the card and creates a draft GitHub release with `dist/meteoalarm-card.js` attached. Edit the notes and publish it
 3. The Marketplace picks up the new release asset on its own
 
 # Code style
