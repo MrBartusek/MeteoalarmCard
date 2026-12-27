@@ -1,0 +1,41 @@
+labels: [new integration]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        #### ⚠️ Don't forget to search [existing issues](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=issues) and [discussions](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=discussions) (including closed ones!).
+
+        The card shows warnings from entities that already exist in Home Assistant. It can't read weather APIs directly, so there has to be an integration that provides them.
+
+  - type: input
+    id: integration-link
+    attributes:
+      label: Home Assistant integration
+      description: Link to an existing integration, built-in or custom. A link to a weather service or its API is not enough.
+      placeholder: https://www.home-assistant.io/integrations/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Tell us about the integration. Include the country or region it covers, who issues the warnings and what types it supports (e.g. wind, storms, floods).
+    validations:
+      required: true
+
+  - type: textarea
+    id: attributes
+    attributes:
+      label: Example entity
+      description: |
+        If you use this integration, paste the state and attributes of its warning entity, ideally with a warning active. You can find them in your developer tools:
+
+        [![Open your Home Assistant instance and show your state developer tools.](https://my.home-assistant.io/badges/developer_states.svg)](https://my.home-assistant.io/redirect/developer_states/)
+      render: yaml
+
+  - type: textarea
+    id: other
+    attributes:
+      label: Other
+      description: Add any other context or information about the integration request here.

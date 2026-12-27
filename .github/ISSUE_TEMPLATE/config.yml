@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🚀 Feature Requests
+    url: https://github.com/MrBartusek/MeteoalarmCard/discussions/categories/feature-requests
+    about: Browse and upvote existing feature requests, or suggest a new one.
+  - name: 🌎 Integration Requests
+    url: https://github.com/MrBartusek/MeteoalarmCard/discussions/categories/integration-requests
+    about: Browse and upvote requested Home Assistant integrations, or request a new one.
+  - name: 🙏 Support
+    url: https://github.com/MrBartusek/MeteoalarmCard/discussions/new?category=support
+    about: Ask the community for help with setup and configuration.
+  - name: 💬 General
+    url: https://github.com/MrBartusek/MeteoalarmCard/discussions/new?category=general
+    about: Chat about anything related to MeteoalarmCard. Share your dashboard, setup and tips, or discuss the project.

@@ -123,7 +123,7 @@ Expect Meteoalarm this card supports many other integrations:
 | [NINA][nina]                        | `nina`           | Warnings for Germany from [Bundesamt für Bevölkerungsschutz und Katastrophenhilfe][nina-direct]. This integration doesn't provide much atributes thus using it generates very generic card. |
 | [Burze.dzis.net][burze]             | `burze_dzis_net` | Custom integration for warnings in Poland from [Burze.dzis.net][burze-direct]. These warnings are issued by [Skywarn / Polscy Łowcy Burz ](https://lowcyburz.pl) which is not backed by government or any official agency. |
 | [weatheralerts][weatheralerts]      | `weatheralerts`  | Custom integration for USA from [National Weather Service (NWS)][weatheralerts-direct]. |
-| [_New integration?_](https://github.com/MrBartusek/MeteoalarmCard/issues/new/choose) | | [You can request a new integration to be added here!]((https://github.com/MrBartusek/MeteoalarmCard/issues/new/choose)) |
+| [_New integration?_](https://github.com/MrBartusek/MeteoalarmCard/discussions/new?category=integration-requests) | | [You can request a new integration here!](https://github.com/MrBartusek/MeteoalarmCard/discussions/new?category=integration-requests) |
 
 [meteoalarm]: https://www.home-assistant.io/integrations/meteoalarm/
 [meteoalarm-direct]: https://www.meteoalarm.org

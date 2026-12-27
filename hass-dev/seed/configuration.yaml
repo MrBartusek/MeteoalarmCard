@@ -27,5 +27,3 @@ frontend:
 
 logger:
   default: warning
-
-binary_sensor: !include meteoalarm.yaml

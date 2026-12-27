@@ -1,7 +1,7 @@
 import { slug } from './helpers.ts';
 import type { Integration } from './types.ts';
 
-export const METEOALARM = [
+const METEOALARM = [
 	{ country: 'netherlands', province: 'Noord-Holland', name: 'Amsterdam' },
 	{ country: 'france', province: 'Paris', name: 'Paris' },
 	{ country: 'italy', province: 'Lazio', name: 'Rome' },
@@ -34,15 +34,16 @@ const ENV_CANADA = [
 	{ city: 'Yellowknife', station: 'NT/s0000366', latitude: 62.45, longitude: -114.37 },
 ];
 
+// Entity ids come from the place name Météo-France returns for the coordinates
 const METEO_FRANCE = [
-	{ city: 'Paris', department: '75', latitude: 48.8566, longitude: 2.3522 },
-	{ city: 'Marseille', department: '13', latitude: 43.2965, longitude: 5.3698 },
-	{ city: 'Lyon', department: '69', latitude: 45.764, longitude: 4.8357 },
-	{ city: 'Toulouse', department: '31', latitude: 43.6045, longitude: 1.4442 },
-	{ city: 'Lille', department: '59', latitude: 50.6292, longitude: 3.0573 },
-	{ city: 'Bordeaux', department: '33', latitude: 44.8378, longitude: -0.5792 },
-	{ city: 'Strasbourg', department: '67', latitude: 48.5734, longitude: 7.7521 },
-	{ city: 'Nantes', department: '44', latitude: 47.2184, longitude: -1.5536 },
+	{ city: 'Paris 4ème Arrondissement', latitude: 48.8566, longitude: 2.3522 },
+	{ city: 'Marseille', latitude: 43.2965, longitude: 5.3698 },
+	{ city: 'Lyon', latitude: 45.764, longitude: 4.8357 },
+	{ city: 'Toulouse', latitude: 43.6045, longitude: 1.4442 },
+	{ city: 'Lille', latitude: 50.6292, longitude: 3.0573 },
+	{ city: 'Bordeaux', latitude: 44.8378, longitude: -0.5792 },
+	{ city: 'Strasbourg', latitude: 48.5734, longitude: 7.7521 },
+	{ city: 'Nantes', latitude: 47.2184, longitude: -1.5536 },
 ];
 
 const NINA_SLOTS = 3;
@@ -65,7 +66,12 @@ export const INTEGRATIONS: Integration[] = [
 			integration: 'meteoalarm',
 			entities: [`binary_sensor.meteoalarm_${slug(location.name)}`],
 		})),
-		entries: [],
+		entries: METEOALARM.map((location) => ({
+			domain: 'meteoalarm',
+			title: `Meteoalarm ${location.name}`,
+			uniqueId: `${location.country}_${location.province}_en`.toLowerCase(),
+			data: { country: location.country, province: location.province, language: 'en' },
+		})),
 	},
 	{
 		title: 'DWD',
@@ -108,11 +114,9 @@ export const INTEGRATIONS: Integration[] = [
 	{
 		title: 'Météo-France',
 		path: 'meteo-france',
-		cards: METEO_FRANCE.map(({ department }) => ({
+		cards: METEO_FRANCE.map((location) => ({
 			integration: 'meteofrance',
-			entities: [
-				`sensor.meteo_france_alert_for_department_${department}_${department}_weather_alert`,
-			],
+			entities: [`sensor.${slug(location.city)}_weather_alert`],
 		})),
 		entries: METEO_FRANCE.map((location) => ({
 			domain: 'meteo_france',
