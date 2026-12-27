@@ -8,10 +8,10 @@ import {
 	MeteoalarmLevelType,
 } from '../types';
 
-// Home Assistant 2026.12 reports the state with the integration's enum options
-// (green, yellow, orange, red) while the condition attributes stay French:
-// https://github.com/MrBartusek/MeteoalarmCard/issues/347
-const STATE_GREEN = ['Vert', 'green'];
+const STATE_GREEN = 'Vert';
+const STATE_YELLOW = 'Jaune';
+const STATE_ORANGE = 'Orange';
+const STATE_RED = 'Rouge';
 
 // The list of event alert is located here
 // https://github.com/hacf-fr/meteofrance-api/blob/master/src/meteofrance_api/const.py
@@ -39,12 +39,9 @@ const EVENT_TYPES = {
 };
 
 const LEVEL_TYPES = {
-	Jaune: MeteoalarmLevelType.Yellow,
-	yellow: MeteoalarmLevelType.Yellow,
-	Orange: MeteoalarmLevelType.Orange,
-	orange: MeteoalarmLevelType.Orange,
-	Rouge: MeteoalarmLevelType.Red,
-	red: MeteoalarmLevelType.Red,
+	[STATE_YELLOW]: MeteoalarmLevelType.Yellow,
+	[STATE_ORANGE]: MeteoalarmLevelType.Orange,
+	[STATE_RED]: MeteoalarmLevelType.Red,
 };
 
 export default class MeteoFrance implements MeteoalarmIntegration {
@@ -78,17 +75,19 @@ export default class MeteoFrance implements MeteoalarmIntegration {
 	}
 
 	public alertActive(entity: HassEntity): boolean {
-		return !STATE_GREEN.includes(entity.state);
+		// The state wording depends on the Home Assistant version, the attributes do not
+		return this.getAlerts(entity).length > 0;
 	}
 
 	public getAlerts(entity: HassEntity): MeteoalarmAlert[] {
 		const result: MeteoalarmAlert[] = [];
 
 		for (const [eventName, event] of Object.entries(EVENT_TYPES)) {
-			const eventLevel = LEVEL_TYPES[entity.attributes[eventName]];
-			if (eventLevel == undefined) continue;
+			const eventLevel = entity.attributes[eventName];
+			if (!eventLevel) continue;
+			if (eventLevel === STATE_GREEN) continue;
 			result.push({
-				level: eventLevel,
+				level: LEVEL_TYPES[eventLevel],
 				event: event,
 			});
 		}
