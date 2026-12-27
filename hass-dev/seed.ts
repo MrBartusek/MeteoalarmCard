@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HassStore } from './hass-store.ts';
 import { generateEntryId } from './helpers.ts';
-import { INTEGRATIONS, METEOALARM } from './integrations.ts';
+import { INTEGRATIONS } from './integrations.ts';
 
 const HA_DEV = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(HA_DEV, 'seed');
@@ -70,21 +70,8 @@ function buildDashboardRegistry() {
 	});
 }
 
-function buildMeteoalarmYaml(): string {
-	const platforms = METEOALARM.map((location) =>
-		[
-			'- platform: meteoalarm',
-			`  country: ${JSON.stringify(location.country)}`,
-			`  province: ${JSON.stringify(location.province)}`,
-			`  name: ${JSON.stringify(`Meteoalarm ${location.name}`)}`,
-		].join('\n'),
-	);
-	return `${platforms.join('\n')}\n`;
-}
-
 fs.mkdirSync(CONFIG, { recursive: true });
 fs.copyFileSync(path.join(SEED, 'configuration.yaml'), path.join(CONFIG, 'configuration.yaml'));
-fs.writeFileSync(path.join(CONFIG, 'meteoalarm.yaml'), buildMeteoalarmYaml());
 
 fs.cpSync(SEED_STORAGE, STORAGE, { recursive: true });
 buildConfigEntries().write(STORAGE);
