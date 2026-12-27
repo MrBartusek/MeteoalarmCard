@@ -5,9 +5,10 @@ the next release of MeteoalarmCard.
 
 ## How to report bugs and propose new features
 
-If you spot a problem in the project or want to propose a improvement or new integration to the project. [Search
-if an issue already exists](https://github.com/MrBartusek/MeteoalarmCard/issues). If a related issue doesn't exist,
-you can [open a new issue](https://github.com/MrBartusek/MeteoalarmCard/issues/new/choose).
+If you spot a problem in the project or want to propose an improvement or new integration, search if it already exists in
+[issues](https://github.com/MrBartusek/MeteoalarmCard/issues?q=is%3Aissue) or [discussions](https://github.com/MrBartusek/MeteoalarmCard/discussions).
+
+If it doesn't exist, click [open a new issue](https://github.com/MrBartusek/MeteoalarmCard/issues/new/choose) and choose the proper option.
 
 ## Setup local environment
 

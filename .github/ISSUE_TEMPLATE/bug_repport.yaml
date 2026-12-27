@@ -1,7 +1,12 @@
-name: Bug report
-description: Create a report to help us improve
+name: 🐛 Bug report
+description: Something in the card is broken? Let us know.
 labels: [bug]
 body:
+
+- type: markdown
+  attributes:
+    value: |
+      #### ⚠️ Don't forget to search [existing issues](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=issues) and [discussions](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=discussions) (including closed ones!).
 
 - type: textarea
   attributes:
@@ -89,12 +94,12 @@ body:
 
 - type: dropdown
   attributes:
-    label: Integration type
+    label: Integration
     options:
-      - Meteoalarm
+      - MeteoAlarm
       - Météo-France
-      - Environnement Canada
       - Deutscher Wetterdienst (DWD)
+      - Environnement Canada
       - NINA
       - Burze.dzis.net
       - weatheralerts

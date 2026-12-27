@@ -1,0 +1,70 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        #### ⚠️ Don't forget to search [existing issues](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=issues) and [discussions](https://github.com/MrBartusek/MeteoalarmCard/search?q=&type=discussions) (including closed ones!).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the problem or question. If applicable, add screenshots to help explain it.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Card version
+      description: The version you are using ("latest" is not valid)
+      placeholder: v1.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: Installation type
+      options:
+        - Home Assistant Marketplace
+        - Manual
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: integration
+    attributes:
+      label: Integration
+      description: The integration that provides your weather warnings
+      options:
+        - MeteoAlarm
+        - Météo-France
+        - Deutscher Wetterdienst (DWD)
+        - Environnement Canada
+        - NINA
+        - Burze.dzis.net
+        - weatheralerts
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration
+      placeholder: |
+        type: custom:meteoalarm-card
+        integration: meteoalarm
+        entities:
+          - entity: binary_sensor.meteoalarm
+      render: yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: browser-logs
+    attributes:
+      label: Browser console logs
+      description: If the card shows an error, paste the related messages from your browser console.
+      render: text
