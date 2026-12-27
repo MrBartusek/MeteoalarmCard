@@ -95,7 +95,7 @@ messages.
 
 **If you want to create a new translation:**
 1. Follow the [setup guide](#setup-local-environment) and [contributing guide](#how-to-contribute)
-1. Copy `src/localize/languages/en.json` file and name it with appropriate language code.
+1. Copy `src/localize/languages/en.json` file and name it with the language code [used by Home Assistant](https://github.com/home-assistant/frontend/blob/dev/src/translations/translationMetadata.json), e.g. `pt-BR.json`.
 1. Translate only the keys (second quotation mark).
 1. Import your translation in `src/localize/localize.ts` file.
 1. Mention your translation in `README.md` file (list should be sorted alphabetically).

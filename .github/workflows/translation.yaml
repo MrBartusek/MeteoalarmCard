@@ -19,3 +19,10 @@ jobs:
         with:
           schema: src/localize/schema/schema.json
           jsons: src/localize/languages/*.json
+      - name: Check language codes
+        run: |
+          curl -sSf -o ha-languages.json https://raw.githubusercontent.com/home-assistant/frontend/dev/src/translations/translationMetadata.json
+          for file in src/localize/languages/*; do
+            echo "Checking $file"
+            grep -q "\"$(basename "$file" .json)\"" ha-languages.json
+          done
