@@ -1,0 +1,92 @@
+{
+  "$schema": "../schema/schema.json",
+  "common": {
+    "name": "بطاقة Meteoalarm",
+    "description": "تنبهك بطاقة Meteoalarm إلى الظواهر الجوية الحالية.",
+    "expected": "متوقع",
+    "unavailable": {
+      "long": "التكامل غير متاح",
+      "short": "غير متاح"
+    }
+  },
+  "error": {
+    "missing_entity": "يجب تحديد الكيانات!",
+    "invalid_integration": "هذا التكامل غير صالح!",
+    "invalid_scaling_mode": "وضع التحجيم هذا غير صالح!",
+    "entity_invalid": {
+      "single": "التكامل المحدد لا يطابق الكيان المحدد.",
+      "multiple": "التكامل المحدد لا يطابق الكيانات المحددة: {entity}."
+    }
+  },
+  "editor": {
+    "entity": "الكيان",
+    "entities": "الكيانات",
+    "integration": "التكامل",
+    "required": "مطلوب",
+    "recommended": "موصى به",
+    "override_headline": "استبدال العنوان الذي يوفره التكامل",
+    "hide_when_no_warning": "الإخفاء عند عدم وجود تحذيرات",
+    "hide_caption": "إخفاء التسمية التوضيحية",
+    "disable_swiper": "تعطيل التمرير بين التنبيهات",
+    "description": {
+      "start": "ينشئ التكامل المحدد عدة كيانات.",
+      "current_expected": "الأول للأحداث الحالية والثاني للأحداث القادمة.",
+      "slots": "يُحدَّد عددها بالضبط حسب إعداداته.",
+      "separate_events": "لكل نوع من الأحداث كيان منفصل.",
+      "warning_watch_statement_advisory": "هناك 4 كيانات: التحذيرات (warnings) والمراقبات (watches) والبيانات (statements) والإرشادات (advisories).",
+      "end": "يجب أن تضيفها كلها حتى لا يفوتك أي تنبيه."
+    },
+    "error": {
+      "expected_entity": "لم يُحدَّد كيان التحذيرات المتوقعة. لن تظهر الأحداث القادمة.",
+      "too_many_entities": "تم تحديد كيانات أكثر من المتوقع. المتوقع {expected_entities_count} كيانات، والمحدد {selected_entities_count} كيانات.",
+      "duplicate": "توجد كيانات مكررة في القائمة."
+    },
+    "scaling_mode": "وضع التحجيم",
+    "scaling_mode_options": {
+      "disabled": "معطّل",
+      "headline": "العنوان فقط",
+      "scale": "التحجيم فقط",
+      "headline_and_scale": "العنوان والتحجيم"
+    }
+  },
+  "events": {
+    "no_warnings": "لا توجد تحذيرات",
+    "nuclear": "حدث نووي",
+    "tornado": "إعصار قمعي",
+    "hurricane": "إعصار",
+    "wind": "الرياح",
+    "earthquake": "زلزال",
+    "volcano": "بركان",
+    "snow_ice": "الثلوج والجليد",
+    "fog": "الضباب",
+    "high_temperature": "ارتفاع درجات الحرارة",
+    "low_temperature": "انخفاض درجات الحرارة",
+    "coastal_event": "حدث ساحلي",
+    "tsunami": "تسونامي",
+    "sea_event": "حدث بحري",
+    "forest_fire": "حرائق الغابات",
+    "avalanches": "الانهيارات الثلجية",
+    "thunderstorms": "العواصف الرعدية",
+    "rain": "الأمطار",
+    "flooding": "الفيضانات",
+    "air_quality": "جودة الهواء",
+    "dust": "الغبار"
+  },
+  "messages": {
+    "yellow": {
+      "event": "تحذير أصفر: {event}",
+      "generic": "تحذير أصفر",
+      "color": "أصفر"
+    },
+    "orange": {
+      "event": "تحذير برتقالي: {event}",
+      "generic": "تحذير برتقالي",
+      "color": "برتقالي"
+    },
+    "red": {
+      "event": "تحذير أحمر: {event}",
+      "generic": "تحذير أحمر",
+      "color": "أحمر"
+    }
+  }
+}

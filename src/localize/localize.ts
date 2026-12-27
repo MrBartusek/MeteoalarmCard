@@ -1,3 +1,4 @@
+import * as ar from './languages/ar.json';
 import * as bg from './languages/bg.json';
 import * as ca from './languages/ca.json';
 import * as cs from './languages/cs.json';
@@ -38,6 +39,7 @@ const languages: any = {
 	ca: ca,
 	sr: sr,
 	'sr-Latn': sr_Latn,
+	ar: ar,
 };
 export function localize(string: string): string {
 	if (string.toLocaleLowerCase() != string) {
