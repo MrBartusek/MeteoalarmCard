@@ -75,7 +75,6 @@ export default class MeteoFrance implements MeteoalarmIntegration {
 	}
 
 	public alertActive(entity: HassEntity): boolean {
-		// The state wording depends on the Home Assistant version, the attributes do not
 		return this.getAlerts(entity).length > 0;
 	}
 
