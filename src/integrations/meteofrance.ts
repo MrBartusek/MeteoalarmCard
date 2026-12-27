@@ -75,7 +75,7 @@ export default class MeteoFrance implements MeteoalarmIntegration {
 	}
 
 	public alertActive(entity: HassEntity): boolean {
-		return entity.state !== STATE_GREEN;
+		return this.getAlerts(entity).length > 0;
 	}
 
 	public getAlerts(entity: HassEntity): MeteoalarmAlert[] {

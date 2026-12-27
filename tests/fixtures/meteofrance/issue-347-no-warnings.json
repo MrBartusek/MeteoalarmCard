@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema.json",
+  "description": "Home Assistant 2026.12 reports the state in English (green) while the conditions stay French, see issue 347",
+  "entities": [
+    {
+      "entity_id": "sensor.weather_alert",
+      "state": "green",
+      "active": false,
+      "attributes": {
+        "options": ["green", "yellow", "orange", "red"],
+        "Vent violent": "Vert",
+        "Pluie-inondation": "Vert",
+        "Orages": "Vert",
+        "Neige-verglas": "Vert",
+        "Grand-froid": "Vert",
+        "Inondation": "Vert",
+        "attribution": "Data provided by Météo-France",
+        "device_class": "enum",
+        "friendly_name": "Chasseneuil-du-Poitou Alerte météo"
+      }
+    }
+  ],
+  "expected": []
+}
