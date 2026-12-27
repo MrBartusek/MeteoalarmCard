@@ -1,3 +1,45 @@
 translation:
 - changed-files:
   - any-glob-to-any-file: src/localize/**/*
+
+'integration: burze.dzis.net':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/burze_dzis_net.ts
+    - tests/fixtures/burze_dzis_net/**
+
+'integration: dwd':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/dwd.ts
+    - tests/fixtures/dwd/**
+
+'integration: env-canada':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/env_canada.ts
+    - tests/fixtures/env_canada/**
+
+'integration: meteo-france':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/meteofrance.ts
+    - tests/fixtures/meteofrance/**
+
+'integration: meteoalarm':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/meteoalarm.ts
+    - tests/fixtures/meteoalarm/**
+
+'integration: nina':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/nina.ts
+    - tests/fixtures/nina/**
+
+'integration: weatheralerts':
+- changed-files:
+  - any-glob-to-any-file:
+    - src/integrations/weatheralerts.ts
+    - tests/fixtures/weatheralerts/**
