@@ -36,7 +36,6 @@ repository on your account named `<your username>/MeteoalarmCard`
 
 Now pick where you want to see the card render. Either way the dev server rebuilds on save, so you refresh the browser tab to pick up your changes.
 
-
 ### Option A: the bundled Home Assistant (recommended)
 
 Spins up a preconfigured instance of Home Assistant with the bundled integrations and a development dashboard. The integrations pull live data, so most cards show *No active warnings* unless there is real weather somewhere. Every `pnpm run dev` starts from scratch, so anything you change in the Home Assistant UI is gone on the next run.
