@@ -6,13 +6,10 @@ export default css`
 		flex: 1;
 		flex-direction: column;
 
-		--text-color: inherit;
-		--text-color-active: white;
 		--headline-font-size: 22px;
 		--caption-font-size: 13px;
 
 		--inactive-background-color: inherit;
-		--red-level-color: var(--error-color, #db4437);
 		--orange-level-background-color: #ee5a24;
 		--yellow-level-background-color: var(--warning-color, #ffa600);
 
@@ -31,7 +28,8 @@ export default css`
 		padding: 0px;
 		overflow: hidden;
 		transition: all 0.3s ease-out 0s;
-		color: var(--text-color);
+		/* --text-color is the deprecated name */
+		color: var(--inactive-text-color, var(--text-color, inherit));
 	}
 
 	a {
@@ -93,7 +91,11 @@ export default css`
 	}
 
 	.event-red {
-		background-color: var(--red-level-color);
+		/* --red-level-color is the deprecated name */
+		background-color: var(
+			--red-level-background-color,
+			var(--red-level-color, var(--error-color, #db4437))
+		);
 	}
 
 	.event-orange {
@@ -107,7 +109,8 @@ export default css`
 	.event-red,
 	.event-orange,
 	.event-yellow {
-		color: var(--text-color-active);
+		/* --text-color-active is the deprecated name */
+		color: var(--active-text-color, var(--text-color-active, white));
 	}
 
 	.event-none {
