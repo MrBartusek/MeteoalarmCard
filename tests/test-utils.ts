@@ -1,3 +1,4 @@
+import type { HomeAssistant } from 'custom-card-helpers';
 import INTEGRATIONS from '../src/integrations/integrations';
 import { MeteoalarmAlert, MeteoalarmIntegration } from '../src/types';
 import { Fixture, FixtureEntity, LoadedFixture } from './types';
@@ -25,12 +26,26 @@ export class TestUtils {
 		return integration;
 	}
 
-	public static collectAlerts(
+	public static async collectAlerts(
 		integration: MeteoalarmIntegration,
 		entities: FixtureEntity[],
-	): MeteoalarmAlert[] {
-		return entities
-			.filter((entity) => integration.alertActive(entity))
-			.flatMap((entity) => integration.getAlerts(entity));
+	): Promise<MeteoalarmAlert[]> {
+		const alerts: MeteoalarmAlert[] = [];
+		for (const entity of entities.filter((e) => integration.alertActive(e))) {
+			const fetched = await integration.fetchAlerts?.(this.mockHass(entity), entity);
+			alerts.push(...(fetched?.length ? fetched : [integration.getAlerts(entity)].flat()));
+		}
+		return alerts;
+	}
+
+	// Without warnings in the fixture it acts as a Home Assistant without the action
+	private static mockHass(entity: FixtureEntity): HomeAssistant {
+		return {
+			services: entity.warnings ? { meteoalarm: { get_warnings: {} } } : {},
+			callWS: async ({ type }: { type: string }) =>
+				type == 'call_service'
+					? { response: { warnings: entity.warnings } }
+					: { config_entry_id: 'entry_id' },
+		} as unknown as HomeAssistant;
 	}
 }

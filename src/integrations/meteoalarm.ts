@@ -1,3 +1,4 @@
+import type { HomeAssistant } from 'custom-card-helpers';
 import type { HassEntity } from 'home-assistant-js-websocket';
 import {
 	MeteoalarmAlert,
@@ -9,18 +10,21 @@ import {
 } from '../types';
 import { Utils } from '../utils';
 
+type MeteoalarmWarning = {
+	// For some reason NONE of the attributes are guarantee see these cases:
+	// Only awareness_level and awareness_type: https://github.com/MrBartusek/MeteoalarmCard/issues/49
+	// awareness_level and awareness_type not present: https://github.com/MrBartusek/MeteoalarmCard/issues/48
+	// code should except that everything or nothing will be there
+	awareness_level?: string;
+	awareness_type?: string;
+	event?: string;
+	severity?: string;
+	headline?: string;
+	description?: string;
+};
+
 type MeteoalarmEntity = HassEntity & {
-	attributes: {
-		// For some reason NONE of the attributes are guarantee see these cases:
-		// Only awareness_level and awareness_type: https://github.com/MrBartusek/MeteoalarmCard/issues/49
-		// awareness_level and awareness_type not present: https://github.com/MrBartusek/MeteoalarmCard/issues/48
-		// code should except that everything or nothing will be there
-		awareness_level?: string;
-		awareness_type?: string;
-		event?: string;
-		severity?: string;
-		headline?: string;
-		description?: string;
+	attributes: MeteoalarmWarning & {
 		attribution: string;
 	};
 };
@@ -32,7 +36,7 @@ export default class Meteoalarm implements MeteoalarmIntegration {
 			name: 'Meteoalarm',
 			type: MeteoalarmIntegrationEntityType.SingleEntity,
 			returnHeadline: true,
-			returnMultipleAlerts: false,
+			returnMultipleAlerts: true,
 			entitiesCount: 1,
 			monitoredConditions: this.eventTypes,
 		};
@@ -66,13 +70,48 @@ export default class Meteoalarm implements MeteoalarmIntegration {
 	}
 
 	public getAlerts(entity: MeteoalarmEntity): MeteoalarmAlert[] {
+		return [this.parseWarning(entity.attributes)];
+	}
+
+	// The entity only has the most severe warning, the action returns all of them.
+	// It was added in Home Assistant 2027.1
+	public async fetchAlerts(
+		hass: HomeAssistant,
+		entity: MeteoalarmEntity,
+	): Promise<MeteoalarmAlert[]> {
+		if (entity.state != 'on' || !hass.services.meteoalarm?.get_warnings) return [];
+
+		const { config_entry_id } = await hass.callWS<{ config_entry_id: string | null }>({
+			type: 'config/entity_registry/get',
+			entity_id: entity.entity_id,
+		});
+		if (!config_entry_id) return [];
+
+		const { response } = await hass.callWS<{ response: { warnings: MeteoalarmWarning[] } }>({
+			type: 'call_service',
+			domain: 'meteoalarm',
+			service: 'get_warnings',
+			service_data: { config_entry_id },
+			return_response: true,
+		});
+
+		// The same warning is often issued once per day, which would show identical slides
+		const alerts = new Map<string, MeteoalarmAlert>();
+		for (const warning of response.warnings) {
+			const alert = this.parseWarning(warning);
+			alerts.set(JSON.stringify(alert), alert);
+		}
+		return [...alerts.values()];
+	}
+
+	private parseWarning(warning: MeteoalarmWarning): MeteoalarmAlert {
 		const {
 			event: eventHeadline,
 			headline,
 			severity,
 			awareness_type: awarenessType,
 			awareness_level: awarenessLevel,
-		} = entity.attributes;
+		} = warning;
 
 		let event: MeteoalarmEventType | undefined;
 		let level: MeteoalarmLevelType | undefined;
@@ -97,12 +136,10 @@ export default class Meteoalarm implements MeteoalarmIntegration {
 			throw new Error('Failed to determine alert level. awareness_level nor severity are provided');
 		}
 
-		return [
-			{
-				headline: eventHeadline || headline,
-				level: level,
-				event: event || MeteoalarmEventType.Unknown,
-			},
-		];
+		return {
+			headline: eventHeadline || headline,
+			level: level,
+			event: event || MeteoalarmEventType.Unknown,
+		};
 	}
 }

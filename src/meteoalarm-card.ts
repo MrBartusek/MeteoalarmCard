@@ -24,11 +24,15 @@ import { getCanvasFont, getTextWidth } from './measure-text';
 import styles from './styles';
 import {
 	DEFAULT_SCALING_MODE,
+	MeteoalarmAlert,
 	MeteoalarmCardConfig,
 	MeteoalarmIntegration,
 	MeteoalarmIntegrationEntityType,
 	MeteoalarmScalingMode,
 } from './types';
+
+// Fetched alerts can change without the entity changing, so they are also fetched on a timer
+const FETCH_INTERVAL = 5 * 60 * 1000;
 
 // eslint-disable-next-line no-console
 console.info(
@@ -51,6 +55,13 @@ export class MeteoalarmCard extends LitElement {
 	@property({ attribute: false }) public hass!: HomeAssistant;
 
 	@state() private config!: MeteoalarmCardConfig;
+
+	// Alerts returned by integration.fetchAlerts, by entity ID
+	@state() private fetchedAlerts: Map<string, MeteoalarmAlert[]> = new Map();
+
+	private fetchTimer?: number;
+
+	private lastFetchId = 0;
 
 	@property({ type: Boolean }) public preview = false;
 
@@ -127,8 +138,19 @@ export class MeteoalarmCard extends LitElement {
 		return 2;
 	}
 
+	public connectedCallback(): void {
+		super.connectedCallback();
+		this.fetchTimer = window.setInterval(() => this.fetchAlerts(), FETCH_INTERVAL);
+		if (this.hasUpdated) this.fetchAlerts();
+	}
+
+	public disconnectedCallback(): void {
+		super.disconnectedCallback();
+		window.clearInterval(this.fetchTimer);
+	}
+
 	protected shouldUpdate(changedProps: PropertyValues): boolean {
-		if (changedProps.has('config') || changedProps.has('preview')) return true;
+		if (['config', 'preview', 'fetchedAlerts'].some((prop) => changedProps.has(prop))) return true;
 
 		const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
 		if (!oldHass) return changedProps.has('hass');
@@ -138,10 +160,40 @@ export class MeteoalarmCard extends LitElement {
 		);
 	}
 
-	protected updated(): void {
+	protected updated(changedProps: PropertyValues): void {
+		if (changedProps.has('config') || changedProps.has('hass')) this.fetchAlerts();
 		this.syncSwiper();
 		this.attachObserver();
 		this.measureCard();
+	}
+
+	private async fetchAlerts(): Promise<void> {
+		if (!this.hass || !this.config) return;
+
+		const integration = MeteoalarmCard.integrations.find(
+			(i) => i.metadata.key === this.config.integration,
+		);
+		if (!integration?.fetchAlerts) return;
+
+		const fetchId = ++this.lastFetchId;
+		const fetchedAlerts = new Map<string, MeteoalarmAlert[]>();
+		await Promise.all(
+			this.entities.map(async (entity) => {
+				if (!entity || !integration.supports(entity)) return;
+				try {
+					const alerts = await integration.fetchAlerts!(this.hass, entity);
+					if (alerts.length > 0) fetchedAlerts.set(entity.entity_id, alerts);
+				} catch (error) {
+					// eslint-disable-next-line no-console
+					console.warn(`[METEOALARM CARD] Failed to fetch alerts of ${entity.entity_id}`, error);
+				}
+			}),
+		);
+
+		// Ignore the result if a newer request was made in the meantime
+		if (fetchId !== this.lastFetchId) return;
+		if (fetchedAlerts.size == 0 && this.fetchedAlerts.size == 0) return;
+		this.fetchedAlerts = fetchedAlerts;
 	}
 
 	private syncSwiper(): void {
@@ -330,6 +382,7 @@ export class MeteoalarmCard extends LitElement {
 				this.config.hide_caption,
 				this.config.ignored_levels,
 				this.config.ignored_events,
+				this.fetchedAlerts,
 			);
 
 			const hide = this.config.hide_when_no_warning && events.every((e) => !e.isActive);
