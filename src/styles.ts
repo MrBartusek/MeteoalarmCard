@@ -21,7 +21,7 @@ export default css`
 	}
 
 	:host([hidden]) {
-		display: none !important;
+		display: none;
 	}
 
 	ha-card {

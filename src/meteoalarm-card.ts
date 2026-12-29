@@ -334,7 +334,6 @@ export class MeteoalarmCard extends LitElement {
 
 			const hide = this.config.hide_when_no_warning && events.every((e) => !e.isActive);
 			if (hide && !this.preview) {
-				// keep the existing console.log
 				this.setHidden(true);
 				return html``;
 			}
