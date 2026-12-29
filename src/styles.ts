@@ -12,7 +12,7 @@ export default css`
 		--caption-font-size: 13px;
 
 		--inactive-background-color: inherit;
-		--red-level-color: var(---error-color, #db4437);
+		--red-level-color: var(--error-color, #db4437);
 		--orange-level-background-color: #ee5a24;
 		--yellow-level-background-color: var(--warning-color, #ffa600);
 
