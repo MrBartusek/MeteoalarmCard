@@ -3,6 +3,7 @@ import { MeteoalarmAlertKind, MeteoalarmEventType, MeteoalarmLevelType } from '.
 
 export type FixtureEntity = HassEntity & {
 	active: boolean;
+	warnings?: Record<string, unknown>[];
 };
 
 export interface FixtureAlert {

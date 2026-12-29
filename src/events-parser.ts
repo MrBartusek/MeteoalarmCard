@@ -29,13 +29,14 @@ class EventsParser {
 		hideCaption = false,
 		ignoredLevels: string[] = [],
 		ignoredEvents: string[] = [],
+		fetchedAlerts: Map<string, MeteoalarmAlert[]> = new Map(),
 	): MeteoalarmAlertParsed[] {
 		if (this.isAnyEntityUnavailable(entities)) {
 			return [PredefinedCards.unavailableCard()];
 		}
 		this.checkIfIntegrationSupportsEntities(entities);
 
-		let alerts = this.sortAlerts(this.graterAllAlerts(entities));
+		let alerts = this.sortAlerts(this.graterAllAlerts(entities, fetchedAlerts));
 		this.validateAlert(alerts);
 		alerts = this.filterAlerts(alerts, ignoredLevels, ignoredEvents);
 
@@ -81,15 +82,19 @@ class EventsParser {
 	}
 
 	/**
-	 * Call integration for each of the entities and put all alerts in array
+	 * Call integration for each of the entities and put all alerts in array.
+	 * Alerts that were already fetched for an entity are used instead
 	 */
-	private graterAllAlerts(entities: HassEntity[]): MeteoalarmAlert[] {
+	private graterAllAlerts(
+		entities: HassEntity[],
+		fetchedAlerts: Map<string, MeteoalarmAlert[]>,
+	): MeteoalarmAlert[] {
 		const alerts: MeteoalarmAlert[] = [];
 		for (const entity of entities) {
 			const active = this.integration.alertActive(entity);
 			if (!active) continue;
 
-			let entityAlerts = this.integration.getAlerts(entity);
+			let entityAlerts = fetchedAlerts.get(entity.entity_id) ?? this.integration.getAlerts(entity);
 			if (!Array.isArray(entityAlerts)) {
 				entityAlerts = [entityAlerts];
 			}

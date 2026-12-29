@@ -33,6 +33,13 @@
           },
           "attributes": {
             "type": "object"
+          },
+          "warnings": {
+            "description": "Warnings the meteoalarm.get_warnings action returns for this entity, the expected alerts are then the fetched ones",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
           }
         }
       }

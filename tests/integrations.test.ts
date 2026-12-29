@@ -26,8 +26,8 @@ describe.each(cases)('%s (%s)', (integrationKey, _name, fixture) => {
 		}
 	});
 
-	it('parses the expected alerts', () => {
-		const alerts = TestUtils.collectAlerts(integration, fixture.entities);
+	it('parses the expected alerts', async () => {
+		const alerts = await TestUtils.collectAlerts(integration, fixture.entities);
 		expect(alerts).toEqual(fixture.expected);
 	});
 });
