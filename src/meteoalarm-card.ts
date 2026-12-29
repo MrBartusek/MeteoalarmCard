@@ -52,6 +52,11 @@ export class MeteoalarmCard extends LitElement {
 
 	@state() private config!: MeteoalarmCardConfig;
 
+	@property({ type: Boolean }) public preview = false;
+
+	// Read by Home Assistant: keeps the card mounted while it is hidden
+	public connectedWhileHidden = true;
+
 	private resizeObserver!: ResizeObserver;
 
 	private swiper?: Swiper;
@@ -123,7 +128,7 @@ export class MeteoalarmCard extends LitElement {
 	}
 
 	protected shouldUpdate(changedProps: PropertyValues): boolean {
-		if (changedProps.has('config')) return true;
+		if (changedProps.has('config') || changedProps.has('preview')) return true;
 
 		const oldHass = changedProps.get('hass') as HomeAssistant | undefined;
 		if (!oldHass) return changedProps.has('hass');
@@ -327,17 +332,13 @@ export class MeteoalarmCard extends LitElement {
 				this.config.ignored_events,
 			);
 
-			// Handle hide_when_no_warning
-			if (events.every((e) => !e.isActive) && this.config.hide_when_no_warning) {
-				// eslint-disable-next-line no-console
-				console.log(
-					'MeteoalarmCard: Card is hidden - hide_when_no_warning is enabled and there are no warnings',
-				);
-				this.setCardMargin(false);
+			const hide = this.config.hide_when_no_warning && events.every((e) => !e.isActive);
+			if (hide && !this.preview) {
+				this.setHidden(true);
 				return html``;
 			}
 
-			this.setCardMargin(true);
+			this.setHidden(false);
 
 			return html`
 				<ha-card
@@ -384,6 +385,7 @@ export class MeteoalarmCard extends LitElement {
 		} catch (error) {
 			// eslint-disable-next-line no-console
 			console.error('[METEOALARM CARD ERROR]\nReport issue: https://bit.ly/3hK1hL4 \n\n', error);
+			this.setHidden(false);
 			return this.showError(error as string);
 		}
 	}
@@ -438,10 +440,16 @@ export class MeteoalarmCard extends LitElement {
 		`;
 	}
 
-	private setCardMargin(showMargin: boolean): void {
-		const container = this.shadowRoot?.host as HTMLElement;
-		if (!container) return;
-		container.style.margin = showMargin ? '' : '0px';
+	private setHidden(hidden: boolean): void {
+		if (this.hidden === hidden) return;
+		this.hidden = hidden;
+		this.dispatchEvent(
+			new CustomEvent('card-visibility-changed', {
+				detail: { value: !hidden },
+				bubbles: true,
+				composed: true,
+			}),
+		);
 	}
 
 	private showError(error: string): TemplateResult {

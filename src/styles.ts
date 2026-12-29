@@ -20,6 +20,10 @@ export default css`
 		--swiper-theme-color: var(--primary-color);
 	}
 
+	:host([hidden]) {
+		display: none;
+	}
+
 	ha-card {
 		flex-direction: column;
 		flex: 1;
