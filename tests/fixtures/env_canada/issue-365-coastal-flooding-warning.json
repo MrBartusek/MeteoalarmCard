@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema.json",
+  "description": "Coastal flooding warning from issue #365",
+  "entities": [
+    {
+      "entity_id": "sensor.vancouver_warnings",
+      "state": "1",
+      "active": true,
+      "attributes": {
+        "location": "Vancouver",
+        "station": "Vancouver Int'l Airport",
+        "alert_1": "Coastal Flooding Warning",
+        "alert_time_1": "2026-12-29T21:15:55.706Z",
+        "attribution": "Data provided by Environment Canada",
+        "friendly_name": "Vancouver Warnings"
+      }
+    },
+    {
+      "entity_id": "sensor.vancouver_watches",
+      "state": "0",
+      "active": false,
+      "attributes": {
+        "attribution": "Data provided by Environment Canada",
+        "friendly_name": "Vancouver Watches"
+      }
+    },
+    {
+      "entity_id": "sensor.vancouver_statements",
+      "state": "0",
+      "active": false,
+      "attributes": {
+        "attribution": "Data provided by Environment Canada",
+        "friendly_name": "Vancouver Statements"
+      }
+    },
+    {
+      "entity_id": "sensor.vancouver_advisories",
+      "state": "0",
+      "active": false,
+      "attributes": {
+        "attribution": "Data provided by Environment Canada",
+        "friendly_name": "Vancouver Advisories"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "event": "flooding",
+      "level": "red"
+    }
+  ]
+}

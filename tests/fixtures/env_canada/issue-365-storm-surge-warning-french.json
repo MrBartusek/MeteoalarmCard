@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema.json",
+  "description": "French storm surge warning from issue #365, next to a special weather statement",
+  "entities": [
+    {
+      "entity_id": "sensor.gaspe_warnings",
+      "state": "1",
+      "active": true,
+      "attributes": {
+        "location": "Gaspé",
+        "station": "Aéroport de Gaspé",
+        "alert_1": "Avertissement D'Onde De Tempête",
+        "alert_time_1": "2026-12-29T20:44:07.141Z",
+        "attribution": "Données fournies par Environnement Canada",
+        "friendly_name": "Gaspé Warnings"
+      }
+    },
+    {
+      "entity_id": "sensor.gaspe_watches",
+      "state": "0",
+      "active": false,
+      "attributes": {
+        "attribution": "Données fournies par Environnement Canada",
+        "friendly_name": "Gaspé Watches"
+      }
+    },
+    {
+      "entity_id": "sensor.gaspe_statements",
+      "state": "1",
+      "active": true,
+      "attributes": {
+        "location": "Gaspé",
+        "station": "Aéroport de Gaspé",
+        "alert_1": "Bulletin Météorologique Spécial",
+        "alert_time_1": "2026-12-29T20:41:47.095Z",
+        "attribution": "Données fournies par Environnement Canada",
+        "friendly_name": "Gaspé Statements"
+      }
+    },
+    {
+      "entity_id": "sensor.gaspe_advisories",
+      "state": "0",
+      "active": false,
+      "attributes": {
+        "attribution": "Données fournies par Environnement Canada",
+        "friendly_name": "Gaspé Advisories"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "event": "coastal_event",
+      "level": "red"
+    },
+    {
+      "event": "unknown",
+      "level": "yellow"
+    }
+  ]
+}

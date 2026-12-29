@@ -59,7 +59,7 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			},
 			{
 				en: 'Arctic Outflow',
-				fr: 'Poussée d’air Arctique',
+				fr: "Poussée d'Air Arctique",
 				type: MeteoalarmEventType.SnowIce,
 			},
 			{
@@ -71,6 +71,11 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 				en: 'Blowing Snow',
 				fr: 'Poudrerie',
 				type: MeteoalarmEventType.SnowIce,
+			},
+			{
+				en: 'Coastal Flooding',
+				fr: 'Submersion Côtière',
+				type: MeteoalarmEventType.Flooding,
 			},
 			{
 				en: 'Dust Storm',
@@ -145,7 +150,7 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			{
 				en: 'Storm Surge',
 				fr: 'Onde de Tempête',
-				type: MeteoalarmEventType.Thunderstorms,
+				type: MeteoalarmEventType.CoastalEvent,
 			},
 			{
 				en: 'Tornado',
@@ -169,13 +174,23 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			},
 			{
 				en: 'Wind',
-				fr: 'Vents',
+				fr: 'Vent',
 				type: MeteoalarmEventType.Wind,
 			},
 			{
 				en: 'Winter Storm',
 				fr: 'Tempête Hivernale',
 				type: MeteoalarmEventType.SnowIce,
+			},
+			{
+				en: 'Les Suêtes Wind',
+				fr: 'Vent Les Suêtes',
+				type: MeteoalarmEventType.Wind,
+			},
+			{
+				en: 'Wreckhouse Wind',
+				fr: 'Vent Wreckhouse',
+				type: MeteoalarmEventType.Wind,
 			},
 			{
 				en: 'Special Weather',
@@ -195,7 +210,7 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			{
 				type: EnvCanadaEntityType.Warning,
 				en: ['Warning'],
-				fr: ['Avertissement De', 'Avertissement D'],
+				fr: ['Avertissement De', "Avertissement D'"],
 			},
 			{
 				type: EnvCanadaEntityType.Watch,
@@ -205,7 +220,7 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			{
 				type: EnvCanadaEntityType.Statement,
 				en: ['Statement'],
-				fr: ['Bulletin'],
+				fr: ['Bulletin De', 'Bulletin'],
 			},
 			{
 				type: EnvCanadaEntityType.Advisory,
@@ -225,6 +240,9 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 		const prefixTranslation = this.entityTypeTranslation.find((t) => t.type == type)!;
 		const prefixes = isFrench ? prefixTranslation.fr : prefixTranslation.en;
 
+		// Environment Canada uses both apostrophe styles in French texts
+		alertName = alertName.replace(/’/g, "'");
+
 		const prefix = prefixes.find((p) => alertName.includes(p));
 		if (prefix == undefined) {
 			throw new Error(
@@ -234,11 +252,9 @@ export default class EnvironmentCanada implements MeteoalarmIntegration {
 			);
 		}
 
-		alertName = alertName.replace(prefix, '').trim();
+		const eventName = alertName.replace(prefix, '').trim().toLowerCase();
 
-		return this.eventTypes.find((e) => {
-			return (isFrench && e.fr == alertName) || (!isFrench && e.en == alertName);
-		});
+		return this.eventTypes.find((e) => (isFrench ? e.fr : e.en).toLowerCase() == eventName);
 	}
 
 	public getAlerts(entity: EnvCanadaEntity): MeteoalarmAlert[] {
